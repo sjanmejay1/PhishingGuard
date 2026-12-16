@@ -1,0 +1,77 @@
+From: Pat Employee <pat@example.org>
+To: security@example.org
+Subject: FW: Is this legit?
+Date: Mon, 30 Nov 2026 10:00:00 +0000
+Message-ID: <test-123@example.net>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3969604168984528507=="
+
+--===============3969604168984528507==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi team, I received the attached email. Can you check it?
+
+Thanks, Pat
+
+--===============3969604168984528507==
+Content-Type: message/rfc822
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+Content-Disposition: attachment
+
+Return-Path: <bounce@paypa1-security.com>
+Delivered-To: victim@example.org
+Received: by 2002:a05:6a10:a8c4:0:0:0:0 with SMTP id l4csp123456pxb;
+        Mon, 30 Nov 2026 08:15:02 -0800 (PST)
+Received: from mail.paypa1-security.com (mail.paypa1-security.com.
+ [203.0.113.45])        by mx.example.org with ESMTPS id
+ x12si1234567qkj.200.2026.11.30.08.15.01        for <victim@example.org>;
+        Mon, 30 Nov 2026 08:15:01 -0800 (PST)
+Received-SPF: fail (example.org: domain of bounce@paypa1-security.com does not
+ designate 203.0.113.45 as permitted sender) client-ip=203.0.113.45;
+Authentication-Results: mx.example.org;       dkim=none;       spf=fail
+ (example.org: domain of bounce@paypa1-security.com does not designate
+ 203.0.113.45 as permitted sender) smtp.mailfrom=bounce@paypa1-security.com;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=paypa1-security.com
+From: "PayPal Service" <service@paypa1-security.com>
+Reply-To: paypal.resolution.center@gmail.com
+To: undisclosed-recipients:;
+Subject: =?UTF-8?B?VXJnZW50OiBZb3VyIGFjY291bnQgaGFzIGJlZW4gbGltaXRlZA==?=
+Date: Mon, 30 Nov 2026 16:14:55 +0000
+Message-ID: <20261130161455.12345@localhost.localdomain>
+X-Mailer: PHPMailer 6.5.0 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1_abc"
+
+--b1_abc
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Dear Customer,
+
+We have detected unusual activity on your account. Your account has been limited
+until you verify your account information. Please log in to restore access within 24 hours,
+or your account will be suspended.
+
+https://www.paypal.com/signin
+
+PayPal Security Team
+
+--b1_abc
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We have detected unusual activity on your account. Your account has been limited until you <b>verify your account</b> information.</p>
+<p><a href=3D"http://paypa1-security.com/webscr/login/verify.php?cmd=3D_login">https://www.paypal.com/signin</a></p>
+<p><a href=3D"https://bit.ly/3xYzAbC">Update billing</a></p>
+<p><a href=3D"http://paypal.com.account-verify.example-secure.top/session">Resolution center</a></p>
+<span style=3D"display:none">lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</span>
+<img src=3D"http://203.0.113.45/t.gif" width=3D"1" height=3D"1">
+</body></html>
+
+--b1_abc--
+
+--===============3969604168984528507==--

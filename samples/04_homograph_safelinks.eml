@@ -1,0 +1,19 @@
+From: "Apple Support" <support@xn--80ak6aa92e.com>
+To: employee@example.org
+Subject: Unusual sign-in activity
+Date: Mon, 30 Nov 2026 10:00:00 +0000
+Message-ID: <test-123@example.net>
+Content-Type: multipart/alternative;
+ boundary="===============5128815826415165908=="
+
+--===============5128815826415165908==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>We detected unusual sign-in activity. Verify your Apple ID wit=
+hin 24 hours.</p><a href=3D"https://xn--80ak6aa92e.com/verify">https://applei=
+d.apple.com</a><a href=3D"https://nam12.safelinks.protection.outlook.com/?url=
+=3Dhttp%3A%2F%2F198.51.100.23%2Flogin&data=3Dx">Sign in</a></body></html>
+
+--===============5128815826415165908==--
