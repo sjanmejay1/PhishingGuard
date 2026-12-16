@@ -1,0 +1,8 @@
+.venv
+data
+tests
+**/__pycache__
+.env
+*.pyc
+.ruff_cache
+.pytest_cache

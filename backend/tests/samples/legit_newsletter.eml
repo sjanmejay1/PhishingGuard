@@ -1,0 +1,39 @@
+Return-Path: <bounces+123@em.example.com>
+Received: from o1.em.example.com (o1.em.example.com [198.51.100.20])
+        by mx.example.org with ESMTPS id abc123
+        for <reader@example.org>; Tue, 01 Dec 2026 09:00:02 +0000
+Authentication-Results: mx.example.org;
+       dkim=pass header.i=@example.com header.s=s1 header.b=abc;
+       spf=pass (example.org: domain of bounces+123@em.example.com designates 198.51.100.20 as permitted sender) smtp.mailfrom=bounces+123@em.example.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=example.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=example.com; s=s1; h=from:subject:date; bh=abc=; b=abc=
+From: Example Weekly <news@example.com>
+To: reader@example.org
+Subject: Your weekly digest: 5 new articles
+Date: Tue, 01 Dec 2026 09:00:00 +0000
+Message-ID: <abc123@example.com>
+List-Unsubscribe: <https://example.com/unsubscribe?u=123>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="xyz"
+
+--xyz
+Content-Type: text/plain; charset=utf-8
+
+Hi Sam,
+
+Here are this week's top articles from the Example blog:
+
+1. Ten tips for better sleep - https://example.com/blog/sleep
+2. A guide to home gardening - https://example.com/blog/garden
+
+Thanks for reading!
+Manage preferences: https://example.com/preferences
+
+--xyz
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Hi Sam,</p><p>Here are this week's top articles:</p>
+<ul><li><a href="https://example.com/blog/sleep">Ten tips for better sleep</a></li>
+<li><a href="https://example.com/blog/garden">A guide to home gardening</a></li></ul>
+<p><a href="https://example.com/preferences">Manage preferences</a></p></body></html>
+--xyz--

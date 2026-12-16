@@ -1,0 +1,46 @@
+[project]
+name = "phishanalyzer"
+version = "1.0.0"
+description = "Phishing email analysis tool: header parsing, SPF/DKIM/DMARC, URL & attachment analysis, threat intel, verdict."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-multipart>=0.0.18",
+    "httpx>=0.27",
+    "dnspython>=2.6",
+    "dkimpy>=1.1",
+    "pyspf>=2.0.14",
+    "publicsuffixlist>=1.0",
+]
+
+[project.scripts]
+phishanalyzer = "phishanalyzer.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP", "ASYNC", "BLE", "RUF"]
+ignore = [
+    "S101",   # asserts are fine in tests
+    "S324",   # md5/sha1 are used as identifiers (usedforsecurity=False), not for security
+    "RUF001", "RUF002", "RUF003",  # intentional Unicode look-alikes in homoglyph tables
+    "B008",
+    "E501",   # long human-readable finding descriptions
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests"]
