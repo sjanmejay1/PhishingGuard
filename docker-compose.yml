@@ -1,0 +1,42 @@
+# Usage:  copy .env.example to .env, set API_KEY, then:  docker compose up --build
+# Open http://127.0.0.1:3000 — only the frontend is published, and only on localhost.
+services:
+  backend:
+    build: ./backend
+    environment:
+      API_KEYS: ${API_KEY:?Set API_KEY in .env}
+      ALLOWED_HOSTS: backend,localhost,127.0.0.1
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      GOOGLE_SAFE_BROWSING_API_KEY: ${GOOGLE_SAFE_BROWSING_API_KEY:-}
+      ABUSEIPDB_API_KEY: ${ABUSEIPDB_API_KEY:-}
+      ABUSECH_AUTH_KEY: ${ABUSECH_AUTH_KEY:-}
+      DNS_NAMESERVERS: ${DNS_NAMESERVERS:-}
+    volumes:
+      - feeds:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    # no published ports: reachable only from the frontend on the compose network
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+      BACKEND_API_KEY: ${API_KEY:?Set API_KEY in .env}
+    ports:
+      - "127.0.0.1:3000:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  feeds:
